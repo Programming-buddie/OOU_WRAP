@@ -21,23 +21,39 @@ button.addEventListener("click", () => {
     const html = await res.text(); // use res.json() if the URL returns JSON
     // console.log(html);
     if (html.includes("014100")) {
-      console.log("Target string found:", html.slice(html.search("014100"), html.search("014100") + 13));
-      const ogunCode = html.slice(html.search("014100"), html.search("014100") + 13);
-      const newUrl = `https://ticrms.edutams.net/checkout/index/${ogunCode}`;
-      console.log("New URL:", newUrl);
-      setTimeout(() => {
-        // window.location.href = newUrl;
-        fetch(newUrl, {
-          headers: {
-            "User-Agent": "Mozilla/5.0",
-          },
+      console.log(
+        "Target string found:",
+        html.slice(html.search("014100"), html.search("014100") + 13),
+      );
+      const ogunCode = html.slice(
+        html.search("014100"),
+        html.search("014100") + 13,
+      );
+      const ogunUrl = `https://ticrms.edutams.net/checkout/index/${ogunCode}`;
+      console.log("New URL:", ogunUrl);
+
+      async function getFinalUrl(startUrl) {
+        const res = await fetch(startUrl, {
+          method: "GET",
+          redirect: "follow",
+          headers: { "User-Agent": "Mozilla/5.0" },
         });
-      }, 1000);
+
+        const finalUrl = res.url;
+        await res.body?.cancel();
+        return finalUrl;
+      }
+
+      async function fetchPage(url) {
+        const finalUrl = await getFinalUrl(url);
+        console.log("Final URL:", finalUrl);
+      }
+
+      fetchPage(ogunUrl).catch(console.error);
     }
     if (!html.includes("014100")) {
       console.log("Target string not found.");
     }
-
   }
 
   fetchPage(url).catch(console.error);
