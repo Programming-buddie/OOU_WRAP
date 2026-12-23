@@ -21,7 +21,7 @@ button.addEventListener("click", () => {
     const html = await res.text(); // use res.json() if the URL returns JSON
     // console.log(html);
     if (html.includes("014100")) {
-      console.log("Found the target string!", html.search("014100"));
+      console.log("Found the target string!", html.search("014100"), html.slice(html.search("014100"), html.search("014100") + 13));
     }
     if (!html.includes("014100")) {
       console.log("Target string not found.");
