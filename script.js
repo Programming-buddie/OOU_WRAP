@@ -21,7 +21,18 @@ button.addEventListener("click", () => {
     const html = await res.text(); // use res.json() if the URL returns JSON
     // console.log(html);
     if (html.includes("014100")) {
-      console.log("Found the target string!", html.search("014100"), html.slice(html.search("014100"), html.search("014100") + 13));
+      console.log("Target string found:", html.slice(html.search("014100"), html.search("014100") + 13));
+      const ogunCode = html.slice(html.search("014100"), html.search("014100") + 13);
+      const newUrl = `https://ticrms.edutams.net/checkout/index/${ogunCode}`;
+      console.log("New URL:", newUrl);
+      setTimeout(() => {
+        // window.location.href = newUrl;
+        fetch(newUrl, {
+          headers: {
+            "User-Agent": "Mozilla/5.0",
+          },
+        });
+      }, 1000);
     }
     if (!html.includes("014100")) {
       console.log("Target string not found.");
