@@ -1,4 +1,10 @@
+const button = document.querySelector("button")
+const input = document.querySelector("input")
 
+button.addEventListener("click", () => {
+  const matricNo = input.value;
+  console.log(`Matric No: ${encodeURIComponent(matricNo)}`);
+});
 
 const url = "https://portal.oouagoiwoye.edu.ng/manage/track-bpms2.php"
 async function fetchPage(url) {
