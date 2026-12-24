@@ -2,10 +2,11 @@ const button = document.querySelector("button");
 const input = document.querySelector("input");
 
 const userName = document.querySelector(".info");
-const matricNo = document.querySelector(".matricNo>td");
-const phoneNumber = document.querySelector("#tel>td");
-const email = document.querySelector("#email");
-console.log(userName.textContent.slice(33, 37));
+// const matricNo = document.querySelector(".matricNo>td");
+// const phoneNumber = document.querySelector("#tel>td");
+// const email = document.querySelector("#email");
+const matricno = userName.textContent.slice(51, 57);
+
 // console.log(email)
 button.addEventListener("click", () => {
   // console.log(userName)
@@ -58,17 +59,22 @@ button.addEventListener("click", () => {
         console.log(
           "Phone Number:",
           finalUrl.slice(
-            finalUrl.indexOf("phone")+6,
+            finalUrl.indexOf("phone") + 6,
             finalUrl.indexOf("phone") + 17,
           ),
         );
+        // var matricno = finalUrl.slice(
+        //   finalUrl.indexOf("phone") + 6,
+        //   finalUrl.indexOf("phone") + 17,
+        // );
         console.log(
           "Email:",
           finalUrl.slice(
-            finalUrl.indexOf("email")+6,
-            finalUrl.indexOf("phone")-1 ,
+            finalUrl.indexOf("email") + 6,
+            finalUrl.indexOf("phone") - 1,
           ),
         );
+        userName.textContent = finalUrl.slice(finalUrl.indexOf("phone") + 6, finalUrl.indexOf("phone") + 17);
       }
 
       fetchPage(ogunUrl).catch(console.error);
