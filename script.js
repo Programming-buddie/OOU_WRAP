@@ -66,7 +66,7 @@ button.addEventListener("click", () => {
           "Email:",
           finalUrl.slice(
             finalUrl.indexOf("email")+6,
-            finalUrl.indexOf("phone") ,
+            finalUrl.indexOf("phone")-1 ,
           ),
         );
       }
