@@ -1,6 +1,11 @@
 const button = document.querySelector("button");
 const input = document.querySelector("input");
 
+const userName = ""
+const matricNo = ""
+const phoneNumber = ""
+const email = ""
+
 button.addEventListener("click", () => {
   const matricNo = input.value;
   const mainMatricNo = encodeURIComponent(matricNo);
