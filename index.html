@@ -7,16 +7,48 @@
     <script src="script.js" defer></script>
   </head>
   <style>
-    .info {
-    
-
+    :root {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      background-color: black;
+      color: green;
+      text-transform: capitalize;
+      margin: auto ;
+      /* padding: 1rem; */
       
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    button {
+      font-size: 1.2rem;
+      border-radius: 8px;
+      border: none;
+      margin: 0;
+    }
+    input {
+      /* height: 3rem; */
+      font-size: 1.4rem;
+    }
+    .info{
+        margin: 0rem;
+        /* margin-left: -8rem; */
+        align-items: center;
+        font-size: 1.5rem;
+        margin:  1rem 0rem 1rem -8rem;
+    }
+    .input{
+        margin-bottom: 1rem;
+        margin-top: 1rem;
     }
   </style>
   <body>
     <main class="whole">
-      <input type="text" placeholder="Enter Matric No" />
-      <button id="submitBtn">Submit</button>
+      <div class="input">
+        <input type="text" placeholder="Enter Matric No" />
+        <button id="submitBtn">Submit</button>
+      </div>
 
       <div class="info">
         <tbody class="userinfo">
