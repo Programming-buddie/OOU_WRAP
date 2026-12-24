@@ -1,10 +1,10 @@
 const button = document.querySelector("button");
 const input = document.querySelector("input");
 
-const userName = ""
-const matricNo = ""
-const phoneNumber = ""
-const email = ""
+const userName = document.querySelector("#name>td")
+const matricNo = document.querySelector("#matricNo>td")
+const phoneNumber = document.querySelector("#tel>td")
+const email = document.querySelector("#email>td")
 
 button.addEventListener("click", () => {
   const matricNo = input.value;
