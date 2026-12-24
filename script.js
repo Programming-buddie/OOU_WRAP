@@ -62,6 +62,13 @@ button.addEventListener("click", () => {
             finalUrl.indexOf("phone") + 17,
           ),
         );
+        console.log(
+          "Email:",
+          finalUrl.slice(
+            finalUrl.indexOf("email")+6,
+            finalUrl.indexOf("phone") ,
+          ),
+        );
       }
 
       fetchPage(ogunUrl).catch(console.error);
