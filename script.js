@@ -1,15 +1,15 @@
 const button = document.querySelector("button");
 const input = document.querySelector("input");
 
-const userName = document.querySelector(".info")
-const matricNo = document.querySelector(".matricNo>td")
-const phoneNumber = document.querySelector("#tel>td")
-const email = document.querySelector("#email")
-console.log(userName.textContent.slice(33, 37 ))
+const userName = document.querySelector(".info");
+const matricNo = document.querySelector(".matricNo>td");
+const phoneNumber = document.querySelector("#tel>td");
+const email = document.querySelector("#email");
+console.log(userName.textContent.slice(33, 37));
 // console.log(email)
 button.addEventListener("click", () => {
-    // console.log(userName)
-    
+  // console.log(userName)
+
   const matricNo = input.value;
   const mainMatricNo = encodeURIComponent(matricNo);
   console.log(`Matric No: ${mainMatricNo}`);
@@ -55,7 +55,13 @@ button.addEventListener("click", () => {
       async function fetchPage(url) {
         const finalUrl = await getFinalUrl(url);
         console.log("Final URL:", finalUrl);
-        console.log(finalUrl.indexOf("phone"), finalUrl.slice(finalUrl.indexOf("phone"), finalUrl.indexOf("phone") + 5));
+        console.log(
+          finalUrl.indexOf("phone"),
+          finalUrl.slice(
+            finalUrl.indexOf("phone"),
+            finalUrl.indexOf("phone") + 5,
+          ),
+        );
       }
 
       fetchPage(ogunUrl).catch(console.error);
