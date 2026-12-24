@@ -56,10 +56,10 @@ button.addEventListener("click", () => {
         const finalUrl = await getFinalUrl(url);
         console.log("Final URL:", finalUrl);
         console.log(
-          finalUrl.indexOf("phone"),
+          "Phone Number:",
           finalUrl.slice(
-            finalUrl.indexOf("phone"),
-            finalUrl.indexOf("phone") + 5,
+            finalUrl.indexOf("phone")+6,
+            finalUrl.indexOf("phone") + 17,
           ),
         );
       }
